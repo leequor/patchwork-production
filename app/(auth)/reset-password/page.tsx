@@ -15,14 +15,13 @@ export const dynamic = "force-dynamic";
 
 const linkClass =
   "tap font-sans font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent";
-const codeClass = "figure rounded-sm bg-overlay px-1.5 py-0.5 text-[13px] text-ink";
 
 export default async function ResetPasswordPage() {
   if (!isSupabaseConfigured()) {
     return (
       <AuthCard
-        title="Supabase is not connected yet"
-        description="Add your project URL and anon key to .env.local, then restart the development server."
+        title="Password reset unavailable"
+        description="The account service is unavailable. Try again later or contact your manager."
         footer={
           <p>
             <Link href="/login" className={linkClass}>
@@ -32,9 +31,7 @@ export default async function ResetPasswordPage() {
         }
       >
         <Alert tone="info">
-          Copy <code className={codeClass}>.env.example</code> to{" "}
-          <code className={codeClass}>.env.local</code> and fill in the Supabase values. See{" "}
-          <code className={codeClass}>docs/supabase-setup.md</code>.
+          Password reset will be available when the account service reconnects.
         </Alert>
       </AuthCard>
     );
@@ -45,8 +42,8 @@ export default async function ResetPasswordPage() {
   if (!user) {
     return (
       <AuthCard
-        title="This link has expired"
-        description="Reset links are single-use and expire for your safety. Request a fresh one and open it in the same browser."
+        title="Reset link unavailable"
+        description="Request a new reset link and open it in this browser."
         footer={
           <p>
             <Link href="/login" className={linkClass}>
@@ -57,7 +54,7 @@ export default async function ResetPasswordPage() {
       >
         <Link
           href="/forgot-password"
-          className="primary inline-flex h-10 w-full items-center justify-center rounded-sm px-4 font-sans text-[14px] font-semibold transition-[filter] hover:brightness-[1.06]"
+          className="primary inline-flex min-h-12 w-full items-center justify-center rounded-lg px-4 font-sans text-[14px] font-semibold transition-[filter] hover:brightness-[1.06]"
         >
           Request a new reset link
         </Link>

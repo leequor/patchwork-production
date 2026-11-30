@@ -21,7 +21,7 @@ const STATE_LABEL = {
   loading: "Checking",
   ok: "Ready",
   warn: "Warning",
-  error: "Down",
+  error: "Unavailable",
 } as const;
 
 const TONE = {
@@ -48,14 +48,14 @@ function StatusRow({
   detail: string;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5">
+    <div className="connection-row">
       <div>
         <p className="text-[15px] font-medium text-ink">{label}</p>
         <p className="mt-0.5 max-w-[58ch] font-sans text-[15px] leading-6 text-ink-secondary">{detail}</p>
       </div>
       <span
         className={cn(
-          "inline-flex shrink-0 items-center gap-2 rounded-sm border border-hairline bg-raised px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em]",
+          "connection-state shrink-0",
           TONE[state],
         )}
       >
@@ -121,7 +121,7 @@ export function StatusPanel() {
             />
             <div>
               <p className="font-sans text-[13px] font-semibold text-negative-ink">
-                Error: health check failed
+                Connection check failed
               </p>
               <p className="mt-1 font-sans text-[14px] leading-5 text-ink">{error}</p>
             </div>
@@ -129,21 +129,21 @@ export function StatusPanel() {
         </div>
       ) : null}
 
-      <div className="divide-y divide-hairline overflow-hidden rounded-sm border border-hairline bg-canvas/60">
+      <div className="mt-2">
         <StatusRow
-          label="Next.js app"
+          label="Website"
           state={app ? "ok" : error ? "error" : "loading"}
           detail={
             app
-              ? `Service ${app.service} responded at ${new Date(app.timestamp).toLocaleTimeString()}.`
+              ? `Last response at ${new Date(app.timestamp).toLocaleTimeString()}.`
               : error
-                ? "The app health endpoint did not respond."
-                : "Checking the app health endpoint..."
+                ? "The website did not respond."
+                : "Checking the website connection."
           }
         />
 
         <StatusRow
-          label="Supabase connection"
+          label="Account service"
           state={
             !database
               ? error
@@ -161,13 +161,13 @@ export function StatusPanel() {
                 ? `Connected in ${database.latencyMs ?? 0} ms.`
                 : database.message || database.status
               : error
-                ? "The Supabase health endpoint did not respond."
-                : "Checking the Supabase Auth endpoint."
+                ? "The account service did not respond."
+                : "Checking the account connection."
           }
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-ink-tertiary">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] text-ink-secondary">
         <a className="tap transition-colors hover:text-ink" href="/api/health">
           /api/health
         </a>

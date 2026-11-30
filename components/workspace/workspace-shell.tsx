@@ -75,7 +75,7 @@ function RailLabel({
 
 /**
  * The console shell. A 72px instrument rail that widens on hover or focus and
- * floats over the page instead of pushing it, a glass header, and a main
+ * floats over the page instead of pushing it, a quiet header, and a main
  * region that goes full-bleed for the Mission Control workspace.
  */
 export function WorkspaceShell({
@@ -218,7 +218,7 @@ export function WorkspaceShell({
           <RailLabel
             show={show}
             delay={0.02}
-            className="display pl-1 pr-3 text-[15px] text-ink"
+            className="display pl-1 pr-3 text-[17px] text-ink"
           >
             Patchwork
           </RailLabel>
@@ -228,11 +228,11 @@ export function WorkspaceShell({
           href={href("/tickets/new")}
           onClick={onNavigate}
           className={cn(
-            "primary mt-4 flex h-9 items-center overflow-hidden rounded-sm text-[13px] font-semibold transition duration-150 hover:brightness-[1.06] active:translate-y-px",
+            "mt-4 flex h-10 items-center overflow-hidden rounded bg-raised text-[13px] font-semibold text-accent-bright transition-colors duration-150 hover:bg-overlay active:translate-y-px",
             show ? "w-full" : "w-12",
           )}
         >
-          <span className="grid h-9 w-12 shrink-0 place-items-center">
+          <span className="grid h-10 w-12 shrink-0 place-items-center">
             <Plus className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
           </span>
           <RailLabel show={show} delay={0.05} className="pr-3">
@@ -240,7 +240,7 @@ export function WorkspaceShell({
           </RailLabel>
         </Link>
 
-        <nav aria-label="Main navigation" className="mt-5 flex flex-col gap-0.5">
+        <nav aria-label="Main navigation" className="mt-5 flex flex-col gap-1">
           {NAV_ITEMS.map((item, index) => {
             const active = isActivePath(activePathname, item.href);
             const Icon = item.icon;
@@ -251,20 +251,20 @@ export function WorkspaceShell({
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-9 items-center rounded-sm text-[13px] font-medium transition-colors duration-150",
+                  "relative flex h-10 items-center rounded text-[13px] font-medium transition-colors duration-150",
                   show ? "w-full" : "w-12",
                   active
-                    ? "bg-raised text-ink shadow-inset-line"
+                    ? "bg-overlay text-ink"
                     : "text-ink-tertiary hover:bg-raised/60 hover:text-ink",
                 )}
               >
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute -left-3 top-1/2 z-10 h-5 w-[2px] -translate-y-1/2 rounded-full bg-accent-lit"
+                    className="absolute left-1 top-1/2 z-10 h-1 w-1 -translate-y-1/2 bg-accent-bright"
                   />
                 ) : null}
-                <span className="grid h-9 w-12 shrink-0 place-items-center">
+                <span className="grid h-10 w-12 shrink-0 place-items-center">
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <RailLabel show={show} delay={0.07 + index * 0.025} className="pr-3">
@@ -292,7 +292,7 @@ export function WorkspaceShell({
             </RailLabel>
           </Link>
 
-          <div className="mt-2 flex items-center overflow-hidden rounded-sm bg-panel ring-1 ring-inset ring-white/[0.06]">
+          <div className="mt-2 flex items-center overflow-hidden rounded bg-panel">
             <span className="grid h-12 w-12 shrink-0 place-items-center">
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent-soft text-[11px] font-semibold text-accent-bright">
                 {avatar}
@@ -366,7 +366,7 @@ export function WorkspaceShell({
           }
         }}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 isolate hidden w-[248px] overflow-hidden border-r border-hairline bg-canvas/90 backdrop-blur-2xl transition-[clip-path,box-shadow] duration-200 ease-[var(--ease-out)] lg:block",
+          "fixed inset-y-0 left-0 z-50 isolate hidden w-[248px] overflow-hidden border-r border-hairline bg-canvas transition-[clip-path,box-shadow] duration-200 ease-[var(--ease-out)] lg:block",
           railExpanded ? "shadow-[0_28px_70px_-24px_rgba(0,0,0,0.95)]" : "shadow-none",
         )}
         style={{
@@ -379,10 +379,9 @@ export function WorkspaceShell({
       </aside>
 
       <div className="lg:pl-[72px]">
-        {/* A floating bar, not a boxed one: no panel edge anywhere, and the only
-            line on it is a rule that fades at both ends. */}
-        <header className="sticky top-0 z-30 bg-[linear-gradient(to_bottom,rgba(9,8,15,0.92),rgba(9,8,15,0.72)_62%,transparent)] px-3 pb-2 pt-3 backdrop-blur-xl sm:px-6">
-          <div className="flex h-12 items-center gap-2">
+        {/* A fixed-height work surface keeps the dashboard aligned to the viewport. */}
+        <header className="workspace-shell-header sticky top-0 z-30 h-[68px] bg-canvas px-3 sm:px-6">
+          <div className="flex h-full items-center gap-2 sm:gap-3">
             <button
               ref={mobileTriggerRef}
               type="button"
@@ -394,20 +393,23 @@ export function WorkspaceShell({
             </button>
 
             <div className="min-w-0 flex-1 pl-1">
-              <p className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-ink-tertiary sm:block">
-                {preview ? "Local design preview · sample data" : section.label}
+              <p className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-ink">
+                <span className="hidden shrink-0 sm:inline">Patchwork</span>
+                <span className="hidden h-1 w-1 shrink-0 bg-ink-faint/50 sm:block" aria-hidden="true" />
+                <span className="truncate">{section.short}</span>
               </p>
-              <p className="truncate text-[13px] font-medium text-ink">{section.short}</p>
+              <p className="mt-0.5 hidden truncate text-[11px] text-ink-tertiary sm:block">
+                {preview ? "Design preview · sample records" : section.label}
+              </p>
             </div>
 
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              aria-label="Search Patchwork (Command K)"
-              className="flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-white/[0.03] text-left text-[12px] text-ink-tertiary ring-1 ring-inset ring-white/[0.07] transition-colors duration-150 hover:ring-white/[0.16] hover:text-ink sm:h-8 sm:w-[220px] sm:justify-start sm:px-3 lg:w-[300px]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded bg-panel text-left text-[12px] text-ink-tertiary ring-1 ring-inset ring-white/[0.06] transition-colors duration-150 hover:bg-raised hover:text-ink sm:w-[200px] sm:justify-start sm:px-3 lg:w-[260px]"
             >
               <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden truncate sm:block">Search…</span>
+              <span className="sr-only truncate sm:not-sr-only">Search Patchwork</span>
               <kbd className="ml-auto hidden rounded bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-ink-faint sm:block">
                 ⌘K
               </kbd>
@@ -415,10 +417,10 @@ export function WorkspaceShell({
 
             <Link
               href={href("/tickets/new")}
-              className="primary hidden h-8 shrink-0 items-center gap-2 rounded-full px-3.5 text-[12px] font-semibold transition duration-150 hover:brightness-[1.06] active:translate-y-px sm:flex"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded bg-ink text-[12px] font-semibold text-canvas transition-colors duration-150 hover:bg-white active:translate-y-px sm:w-auto sm:px-3.5"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-              New intake
+              <span className="sr-only sm:not-sr-only">New intake</span>
             </Link>
 
             <div className="relative shrink-0" ref={profileRef}>
@@ -427,15 +429,15 @@ export function WorkspaceShell({
                 type="button"
                 onClick={() => setProfileOpen((open) => !open)}
                 id="profile-trigger"
-                aria-label={profileOpen ? "Close profile options" : "Open profile options"}
                 aria-expanded={profileOpen}
                 aria-controls={profileOpen ? "profile-menu" : undefined}
-                className="flex h-8 items-center gap-2 rounded-full bg-white/[0.03] pl-1 pr-2 ring-1 ring-inset ring-white/[0.07] transition-colors duration-150 hover:ring-white/[0.16]"
+                className="flex h-11 items-center gap-2 rounded-lg bg-panel pl-2 pr-3 transition-colors duration-150 hover:bg-raised"
               >
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-accent-soft text-[10px] font-semibold text-accent-bright">
+                <span className="sr-only">{profileOpen ? "Close profile options for " : "Open profile options for "}</span>
+                <span className="grid h-6 w-6 place-items-center rounded-sm bg-accent-soft text-[10px] font-semibold text-accent-bright">
                   {avatar}
                 </span>
-                <span className="hidden max-w-[120px] truncate text-[12px] text-ink lg:block">
+                <span className="sr-only max-w-[120px] truncate text-[12px] text-ink lg:not-sr-only lg:block">
                   {displayName}
                 </span>
                 <ChevronDown
@@ -452,7 +454,7 @@ export function WorkspaceShell({
                   id="profile-menu"
                   role="group"
                   aria-labelledby="profile-trigger"
-                  className="profile-popover absolute right-0 top-[calc(100%+8px)] z-40 w-64 overflow-hidden rounded-lg bg-panel/95 shadow-float ring-1 ring-inset ring-white/[0.08] backdrop-blur-xl"
+                  className="profile-popover absolute right-0 top-[calc(100%+8px)] z-40 w-64 overflow-hidden rounded-lg bg-panel shadow-float"
                 >
                   <div className="px-3.5 py-3">
                     <p className="truncate text-[12px] font-medium text-ink">{displayName}</p>
@@ -492,15 +494,15 @@ export function WorkspaceShell({
 
           <div
             aria-hidden="true"
-            className="mt-2 h-px bg-[linear-gradient(to_right,transparent,rgba(241,239,250,0.10)_6%,rgba(241,239,250,0.10)_78%,transparent)]"
+            className="absolute inset-x-4 bottom-0 h-px bg-white/[0.05] sm:inset-x-6"
           />
         </header>
 
         <main
           className={
             isMissionControl
-              ? "h-[calc(100dvh-68px)] overflow-hidden px-3 pb-3 sm:px-4 sm:pb-4"
-              : "mx-auto w-full max-w-canvas px-4 pb-24 pt-6 sm:px-6"
+              ? "workspace-content h-[calc(100dvh-68px)] overflow-hidden px-4 pb-4 sm:px-6 sm:pb-6"
+              : "workspace-content mx-auto w-full max-w-canvas px-4 pb-16 pt-7 sm:px-6 sm:pt-9"
           }
         >
           <PageTransition fullHeight={isMissionControl}>{children}</PageTransition>

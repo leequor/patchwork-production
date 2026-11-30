@@ -35,7 +35,7 @@ describe("NewTicketPage", () => {
     );
 
     expect(screen.getByRole("heading", { name: "New intake" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Customer")).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Customer" })).toBeInTheDocument();
     expect(screen.getByLabelText("Device")).toBeInTheDocument();
     expect(screen.getByLabelText("What is wrong?")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Create ticket" })).toBeInTheDocument();

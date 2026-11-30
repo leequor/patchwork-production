@@ -72,7 +72,7 @@ describe("WorkspaceShell", () => {
   });
 
   it.each([
-    ["link", "Mission control"],
+    ["link", "Overview"],
     ["link", "Tickets"],
     ["link", "Customers"],
     ["link", "Inventory"],
@@ -211,7 +211,7 @@ describe("WorkspaceShell", () => {
       </WorkspaceShell>,
     );
 
-    const trigger = screen.getByRole("button", { name: "Open profile options" });
+    const trigger = screen.getByRole("button", { name: /Open profile options/ });
     await browser.click(trigger);
     const menu = document.getElementById("profile-menu");
     expect(menu).not.toBeNull();
@@ -222,7 +222,7 @@ describe("WorkspaceShell", () => {
     await browser.keyboard("{Escape}");
     await waitFor(() => {
       expect(document.getElementById("profile-menu")).toBeNull();
-      expect(screen.getByRole("button", { name: "Open profile options" })).toHaveFocus();
+      expect(screen.getByRole("button", { name: /Open profile options/ })).toHaveFocus();
     });
   });
 });

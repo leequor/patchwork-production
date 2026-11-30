@@ -6,7 +6,7 @@ import { PREVIEW_DASHBOARD, PREVIEW_QUEUE, PREVIEW_USER } from "@/lib/preview/fi
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Mission control preview" };
+export const metadata: Metadata = { title: "Overview preview" };
 
 import type { Metadata } from "next";
 

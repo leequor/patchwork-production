@@ -1,20 +1,15 @@
 # Design system
 
-Patchwork is a **violet bench** interface: a repair bench at night, a violet-black ground with
-near-white ink, and one indigo accent that fades toward cyan. The product's own subject — a device
-opened into its parts — is the only picture in it, and it is rendered in real 3D rather than drawn.
+Patchwork uses a violet-black workspace, near-white text, lilac primary actions, and the existing Sakura garden on public and authentication pages. Repair information stays readable and controls use familiar form and table patterns. The existing 3D device scene illustrates repair stages and supports the customer tracker and workspace overview.
 
-The world is chosen from the use scene: a technician works in a dim shop under a single lamp, and a
-customer opens the tracker on a phone in a dark room. Both want the same thing — legible figures and
-one obvious action.
+Copy uses direct labels and short instructions. Page titles identify the task or record; errors explain the next step. Avoid slogans, theatrical metaphors, and unsupported claims about saved input or service availability.
 
 ## The three rules
 
 1. **Surfaces separate by a step in tone, never by a heavier border.** `panel` → `raised` →
    `overlay`, with a single 1 px hairline where an edge must exist.
-2. **Colour is a signal, not decoration.** The indigo marks the one primary action and live state.
-   Moss marks "ready / paid", vermilion marks "blocked / failed". Nothing else earns a hue.
-3. **Geometry is tight and physical.** Controls 6 px, panels 8–10 px, insets 6 px. Nothing is a pill.
+2. **Colour communicates state and action.** Lilac marks the primary action. Indigo marks selections and in-progress state. Green marks ready or paid; amber marks waiting or unpaid; red marks a failure or urgent priority.
+3. **Geometry stays consistent.** Controls use 8px corners; panels use 12px. Fields and primary navigation actions are at least 44px high. Form submission actions may be 48px.
 
 ## Colour
 
@@ -33,7 +28,10 @@ All tokens live in `tailwind.config.ts` and are mirrored as CSS variables in `ap
 | `ink-secondary` | `#B5B1CA` | Body copy, descriptions. |
 | `ink-tertiary` | `#928DA9` | Labels, metadata, help text. |
 | `ink-faint` | `#8C87A3` | Decorative marks and disabled state only. |
-| `accent` | `#6E5CF7` | The one primary action, live state, selected marker. |
+| `accent` | `#6E5CF7` | In-progress state and selected markers. |
+| `paper` | `#E6DFF3` | Primary action fill and public tracking receipt. |
+| `paper-ink` | `#272136` | Text on lilac. |
+| `paper-secondary` | `#60546E` | Supporting copy on lilac. |
 | `accent-bright` | `#9C8BFF` | Hover, focus rings, active line. |
 | `accent-deep` | `#4E3DE0` | Pressed primary. |
 | `positive` | `#4FD3A1` | Ready, paid, connected. |
@@ -41,9 +39,7 @@ All tokens live in `tailwind.config.ts` and are mirrored as CSS variables in `ap
 | `negative` | `#F4685F` | Failed check, urgent, cancelled. |
 | `info` | `#7FB6F0` | On the bench, diagnosing. |
 
-Contrast floor: body and help text ≥ 4.5:1 on `canvas` and `panel`; placeholders are never lighter
-than `ink-tertiary`. The primary fill is a violet gradient (`#7C6AFF` → `#5A47E6`) carrying near-white
-text (`#F8F6FF`), which clears 6.5:1; it never carries dim ink.
+Contrast floor: body and help text ≥4.5:1 on canvas and panel. Primary actions use flat lilac with dark text; hover darkens the fill. Errors and status always include words. Automated checks cover sampled rendered states; they do not establish full accessibility conformance.
 
 ### Status language
 
@@ -69,7 +65,8 @@ Two sourced faces, each drawn for its job.
 
 | Role | Family | Setting |
 | --- | --- | --- |
-| Display (h1) | Instrument Sans | 600, `clamp(38px–80px)`, tracking −0.03em, leading 0.96 |
+| Public display | Instrument Sans | 500–600, responsive 38–80px, tight tracking |
+| Workspace page title (h1) | Instrument Sans | 600, 28px phone /32px desktop, tracking −0.035em, leading 1.25 |
 | Screen title (h2) | Instrument Sans | 600, 24–30 px, tracking −0.022em |
 | Section heading (h3) | Instrument Sans | 500–600, 15–17 px |
 | Body | Instrument Sans | 400, 14–17 px, leading 1.55–1.75, measure ≤ 64ch |
@@ -87,9 +84,9 @@ heading carries its own weight.
 | Token | Value | Use |
 | --- | --- | --- |
 | `sm` | 4 px | Badges, tiny chips |
-| `DEFAULT` | 6 px | Every control, input and bracket |
-| `md` | 8 px | Panels, popovers |
-| `lg` / `xl` | 10–12 px | Large surfaces only |
+| `DEFAULT` | 6px | Legacy decorative marks |
+| `md` | 8px | Controls |
+| `lg` / `xl` | 10–12px | Panels and large surfaces |
 
 Declare elevation once. A panel is a tone step; if it needs an edge it gets `.edge-lit` (one inset
 top light plus a 1 px ring in a single shadow), never a border *and* a shadow.
@@ -97,8 +94,8 @@ top light plus a 1 px ring in a single shadow), never a border *and* a shadow.
 - `shadow-panel` — the workspace header bar.
 - `shadow-lift` — popovers and the mobile drawer.
 - `shadow-float` — the profile menu and command palette.
-- `.brass` — the primary control: a metal face with an etched near-black label, top light inset.
-- `.field-inset` — inputs: recessed into the surface, brass ring on focus.
+- `.primary` — flat lilac action with dark text and visible keyboard focus.
+- `.field-inset` — inset fields with clear boundaries and a violet focus outline.
 
 ## The bench scene
 
@@ -152,16 +149,15 @@ has to choose a form before the scene is ever fetched.
 ### Public tracker — `/track`
 
 - Header: mark, `System status`, one quiet `Staff sign in` control.
-- Hero: Sakura footage, one question, and a pale customer-copy docket with a visible field label. The form sits beside the headline from `lg` and below it on smaller screens.
-- Before lookup, three service-manual drawings explain intake, repair and handover. A lookup uses a compact header so its result or error follows immediately; it does not load the film.
+- Hero: Sakura footage beside a pale customer-copy claim check containing the question, description, labeled tracking field and action. On phones the garden precedes the receipt, with the action in the first viewport.
+- Before lookup, three keyboard-selectable phases illustrate intake, repair and handover with the existing 3D device; a native disclosure FAQ answers receipt and tracking questions. A lookup uses a compact header so its result or error follows immediately; it does not load the film.
 - Ticket found: the stage moves to the ticket's real stage, and the page shows the five-stage rail,
   the issue, and the customer-visible timeline only.
 - Never shows address, payment details, internal notes, or staff-only fields.
 
 ### System status — `/status`
 
-Two checks, run on demand and never cached, then a numbered recovery runbook. The endpoint paths are
-printed because this page is used by staff, not customers.
+Two uncached checks report the website and account service; the latter checks Supabase Auth and does not establish database availability. A Check again link refreshes them. Recovery instructions use customer/staff language; raw endpoints remain secondary links.
 
 ### Auth — `/(auth)`
 
@@ -176,15 +172,17 @@ printed because this page is used by staff, not customers.
 
 - 72 px instrument rail that widens to 248 px on hover or focus and floats over the page rather than
   pushing it. Icon-only at rest, every label still in the accessibility tree.
-- Top bar: 48 px, page name, the command palette trigger with its `⌘K` key, `New intake`, profile.
+- Top bar: 68 px, page name, the command palette trigger with its `⌘K` key, `New intake`, profile. Labels derive from the visible control content, with screen-reader text where the phone layout uses icons.
 - On a phone the section eyebrow drops away and search becomes an icon control to preserve room for
   the page name and profile button.
 - Profile disclosure and command palette close on Escape and restore focus. The mobile drawer traps
   keyboard focus, locks background scrolling while open, and returns focus to its trigger on close.
 - Native selects share a 44 px control, inset surface and chevron while retaining browser-native
   options and keyboard behavior.
-- Mission control opens with the shop totals. The keyboard-navigable queue sits beside the staged device; assignment, priority and estimate sit together beneath it. The stage falls back to a device symbol and status description if WebGL is unavailable. On phones the queue and bench share the space using a view switch.
-- Everything else uses a shared page frame: title, description, actions, then panels.
+- Overview opens with the shop totals. The keyboard-navigable queue sits beside the staged device; assignment, priority and estimate sit together beneath it. The stage falls back to a device symbol and status description if WebGL is unavailable. On phones the queue and bench share the space using a view switch.
+- Other screens share a title/action header, labeled toolbar and grouped records or form sections. Native collection tables become two-column labeled records below768px; all metadata stays visible. Search/status/priority filters are grouped so phone users reach records sooner.
+- Ticket and customer detail pages put identity, status and key metadata before the main record and related actions. New intake and customer forms use clear sections, required/optional hints, and a phone submission area.
+- Hints sit below fields, errors are associated with inputs, and save states disable duplicate submissions. Empty records, loading, connection errors and missing pages have matching recovery styles.
 
 ## Motion
 
@@ -326,8 +324,7 @@ batch tool would be a control nobody asked for.
 
 - **Read state** matches the table: mono figure, cost underneath, a quiet
   `Edit` that only asserts itself on hover or focus.
-- **Edit state** is a real field: 92 px, `field-inset`, autofocus, Escape
-  cancels, Enter saves.
+- **Edit state** expands inline with a 44px field and Save/Cancel actions. Autofocus enters the field; Escape or Cancel returns focus to Edit. Pending state disables the fieldset. Validation uses the existing server parser/bounds; under-cost prices remain permitted with a warning.
 - The margin is stated live while typing, and a price under cost flips to
   `warn` with the exact shortfall. Undercutting is allowed — loss leaders exist —
   but it is never silent.
@@ -382,7 +379,7 @@ by design, so the scripts skip those checks rather than report them as failures.
 `lib/repair/queries.ts` exports `RecordsUnavailableError` and `isRecordsUnavailable`. A remote failure
 arrives as `fetch failed` / `ETIMEDOUT` / `ENOTFOUND`, which is indistinguishable from a real exception
 unless it is classified. The tracker catches only that class: it tells the customer the records cannot
-be reached and that nothing was lost. Everything else still throws, so a genuine bug reaches
+be reached and gives retry/contact guidance. Everything else still throws, so a genuine bug reaches
 `app/error.tsx` instead of hiding behind friendly copy.
 
 ### Security headers, and the one deliberately missing

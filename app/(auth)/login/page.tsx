@@ -21,8 +21,8 @@ export default async function LoginPage({
   return (
     <AuthCard
       title="Sign in"
-      description="Open the repair queue with your staff email and password."
-      footer={<p>Invited by an owner or manager? Use the temporary password they gave you, then set your own.</p>}
+      description="Use your staff email and password."
+      footer={<p>New staff accounts are created by an owner or manager.</p>}
     >
       <LoginForm notice={readParam(params.message)} errorNotice={readParam(params.error)} />
     </AuthCard>

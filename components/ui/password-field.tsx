@@ -42,7 +42,7 @@ export function PasswordField({
           aria-label={visible ? "Hide password" : "Show password"}
           title={visible ? "Hide password" : "Show password"}
           className={cn(
-            "grid h-9 w-9 place-items-center rounded-full text-ink-tertiary",
+            "grid h-11 w-11 place-items-center rounded-lg text-ink-tertiary",
             "transition-colors duration-150 hover:bg-white/[0.06] hover:text-ink",
             "focus-visible:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
             "active:scale-[0.94]",

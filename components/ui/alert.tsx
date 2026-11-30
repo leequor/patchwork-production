@@ -23,7 +23,7 @@ export function Alert({
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-sm px-3.5 py-3 font-sans text-[13px] leading-5",
+        "pw-feedback rounded-lg px-4 py-3.5 font-sans text-[14px] leading-6",
         TONES[tone],
         className,
       )}

@@ -73,10 +73,10 @@ describe("InventoryPage", () => {
     render(await InventoryPage({ searchParams: Promise.resolve({ q: "iPhone", new: "1" }) }));
 
     expect(screen.getByText("Add a part")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Add part" })).toHaveAttribute("href", "/inventory?new=1");
+    expect(screen.getByRole("link", { name: "Close add part" })).toHaveAttribute("href", "/inventory?q=iPhone");
     expect(screen.getByRole("button", { name: "Add one iPhone 15 battery" })).toBeInTheDocument();
-    expect(screen.getByText("Out")).toBeInTheDocument();
-    expect(screen.getByText("Low")).toBeInTheDocument();
+    expect(screen.getByText("Out of stock")).toBeInTheDocument();
+    expect(screen.getByText("Reorder needed")).toBeInTheDocument();
     expect(screen.getAllByText("iPhone 15 battery").length).toBeGreaterThan(0);
   });
 

@@ -22,7 +22,7 @@ const TONE_WORD: Record<Tone, string> = {
   idle: "Checking",
   ok: "Ready",
   warn: "Not configured",
-  error: "Down",
+  error: "Unavailable",
 };
 
 function Cell({
@@ -38,12 +38,12 @@ function Cell({
 }) {
   return (
     <div>
-      <dt className="font-sans text-[12px] text-ink-tertiary">{label}</dt>
+      <dt className="font-sans text-[13px] text-ink-tertiary">{label}</dt>
       <dd className="mt-1 flex items-baseline gap-2">
         <span className={`h-1.5 w-1.5 shrink-0 ${TONE_MARK[tone]}`} aria-hidden="true" />
         <span className="font-sans text-[14px] font-medium text-ink">{TONE_WORD[tone]}</span>
       </dd>
-      <dd className="mt-0.5 font-sans text-[12px] text-ink-tertiary">
+      <dd className="mt-0.5 font-sans text-[13px] text-ink-tertiary">
         <span className="figure text-ink-secondary">{value}</span> {detail}
       </dd>
     </div>
@@ -107,16 +107,16 @@ export function ShiftBoard() {
       <div className="flex items-baseline justify-between gap-4">
         <h2
           id="counter-board"
-          className="font-mono text-2xs uppercase tracking-[0.16em] text-ink-tertiary"
+          className="text-[13px] text-ink-tertiary"
         >
-          Counter board
+          Connection status
         </h2>
-        <p className="font-mono text-2xs uppercase tracking-[0.16em] text-ink-faint">Live</p>
+        <p className="text-[13px] text-ink-faint">Live</p>
       </div>
 
       <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3">
         <Cell
-          label="Desk app"
+          label="Website"
           tone={appTone}
           value={
             app
@@ -129,7 +129,7 @@ export function ShiftBoard() {
           detail={failed ? "no answer" : "response"}
         />
         <Cell
-          label="Records"
+          label="Account service"
           tone={dbTone}
           value={database?.latencyMs !== undefined ? `${database.latencyMs}` : "—"}
           detail={database?.latencyMs !== undefined ? "ms round trip" : "no answer"}
@@ -137,8 +137,8 @@ export function ShiftBoard() {
       </dl>
 
       {failed ? (
-        <p className="mt-3 border-t border-hairline pt-3 font-sans text-[12px] leading-5 text-negative-ink">
-          The health checks did not answer. Open system status before the first customer.
+        <p className="mt-3 border-t border-hairline pt-3 font-sans text-[13px] leading-5 text-negative-ink">
+          Connection checks failed. Open system status for details.
         </p>
       ) : null}
     </section>

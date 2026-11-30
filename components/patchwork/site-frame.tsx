@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { BackLink } from "@/components/patchwork/back-link";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 
 const NAV = [
-  { href: "/track#stages", label: "How it works" },
+  { href: "/track#stages", label: "Repair stages" },
   { href: "/status", label: "Status" },
   { href: "/track", label: "Track a repair" },
 ];
@@ -73,7 +74,7 @@ export function SiteHeader({
         ) : null}
         <Link
           href={action?.href ?? "/track"}
-          className="inline-flex h-9 items-center rounded-full bg-ink px-4 font-sans text-[13px] font-medium text-canvas transition-transform duration-150 hover:-translate-y-px active:translate-y-0"
+          className="primary inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-[14px] font-medium transition-colors duration-150"
         >
           {action?.label ?? "Track a repair"}
         </Link>
@@ -82,70 +83,26 @@ export function SiteHeader({
   );
 }
 
-const FOOTER_COLUMNS = [
-  {
-    title: "Customers",
-    links: [
-      { href: "/track", label: "Track a repair" },
-      { href: "/track#stages", label: "How it works" },
-      { href: "/status", label: "System status" },
-    ],
-  },
-  {
-    title: "The shop",
-    links: [
-      { href: "/login", label: "Staff sign in" },
-      { href: "/register", label: "Join the team" },
-      { href: "/login", label: "The bench" },
-    ],
-  },
-  {
-    title: "Operations",
-    links: [
-      { href: "/inventory", label: "Inventory" },
-      { href: "/tickets", label: "Tickets" },
-      { href: "/invoices", label: "Invoices" },
-    ],
-  },
-];
-
-export function SiteFooter({ className }: { className?: string }) {
+/** The back of the claim check: the garden, a return address, and a way back. */
+export function SiteFooter({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <footer className={cn("mt-16 border-t border-hairline/70 pt-10 sm:mt-20", className)}>
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(3,minmax(0,1fr))] lg:gap-12">
-        <div>
-          <p className="display-hero text-[clamp(40px,5vw,68px)] text-ink">{APP_NAME}</p>
-          <p className="mt-3 max-w-[34ch] font-sans text-[14px] leading-6 text-ink-tertiary">
-            One repair record, from the intake counter to the moment your device goes home.
-          </p>
+    <footer className={cn("atelier-footer", compact && "is-compact", className)}>
+      {!compact && <div className="footer-garden">
+        <div className="footer-image"><Image src="/art/sakura-still.webp" alt="" fill sizes="(max-width: 767px) 100vw, 50vw" unoptimized /></div>
+        <div className="footer-message">
+          <p>Check your repair status</p>
+          <span>Use the code from your receipt. No account required.</span>
+          <Link href="/track#code">Enter tracking code</Link>
         </div>
-
-        {FOOTER_COLUMNS.map((column) => (
-          <div key={column.title}>
-            <p className="font-sans text-[13px] font-medium text-ink">{column.title}</p>
-            <ul className="mt-4 space-y-3">
-              {column.links.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="tap font-sans text-[14px] text-ink-tertiary transition-colors duration-150 hover:text-ink"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-hairline/60 py-6">
-        <p className="font-mono text-2xs uppercase tracking-[0.16em] text-ink-faint">
-          {APP_NAME} · Repair operations
-        </p>
-        <p className="font-sans text-[13px] text-ink-tertiary">
-          Customers see status only. Staff manage the rest.
-        </p>
+      </div>}
+      <div className="footer-meta">
+        <Link href="/track" aria-label="Patchwork repair tracking" className="footer-wordmark">{APP_NAME}</Link>
+        <nav aria-label="Footer">
+          <Link href="/track#stages">Repair stages</Link>
+          <Link href="/status">System status</Link>
+          <Link href="/login">Staff sign in</Link>
+        </nav>
+        <p>Repair status and updates from your shop.</p>
       </div>
     </footer>
   );

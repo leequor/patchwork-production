@@ -9,6 +9,9 @@ test("a staff intake and status update reach the customer's claim check", async 
   await page.getByLabel("Email").fill(demoUsers.admin);
   await page.getByLabel("Password", { exact: true }).fill(demoPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
+  // Sign-in can still be pending when the default five-second assertion ends.
+  // Match the auth suite: wait for the completed redirect before the dashboard.
+  await expect(page).toHaveURL("/", { timeout: 15000 });
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
 
   await page.goto("/tickets/new?mode=new");

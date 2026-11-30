@@ -19,19 +19,24 @@ describe("read-only workspace previews", () => {
     expect(isSupportedPreviewSection(section)).toBe(true);
     const { container } = render(<DesignPreviewContent section={section} />);
     expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
-    expect(screen.getByText(/fixture data · preview only/i)).toBeInTheDocument();
+    expect(screen.getByText(/Sample data. Read-only preview; changes are disabled./i)).toBeInTheDocument();
     expect(container.querySelector("form[action]")).toBeNull();
     for (const input of container.querySelectorAll("input")) expect(input).toHaveAttribute("readonly");
     for (const button of container.querySelectorAll("button")) expect(button).toBeDisabled();
     for (const link of container.querySelectorAll("a[href]")) {
-      expect(link.getAttribute("href")).toMatch(/^\/(?:design-preview\/|track$)/);
+      const href = link.getAttribute("href") ?? "";
+      if (href.startsWith("#")) {
+        expect(container.querySelector(href)).not.toBeNull();
+      } else {
+        expect(href).toMatch(/^\/(?:design-preview\/|track$)/);
+      }
     }
   });
 
   it.each(["unknown", "tickets/preview-ticket-999", "customers/preview-customer-999"])("rejects unknown section %s", section => {
     expect(isSupportedPreviewSection(section)).toBe(false);
     render(<DesignPreviewContent section={section} />);
-    expect(screen.getByText(/preview (?:page|ticket|customer) unavailable/i)).toBeInTheDocument();
+    expect(screen.getByText(/sample (?:page|ticket|customer) unavailable/i)).toBeInTheDocument();
   });
 
   it("preserves search text and normalizes preview navigation without changing real routes", () => {

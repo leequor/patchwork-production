@@ -71,11 +71,11 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pb-2 sm:pb-4">
+    <div className="pw-page-header flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pb-2">
       <div className="min-w-0">
-        <h1 className="display-tight break-words text-[clamp(30px,3.2vw,46px)] text-ink">{title}</h1>
+        <h1 className="break-words text-[28px] font-semibold leading-tight tracking-[-0.035em] sm:text-[32px] text-ink">{title}</h1>
         {description ? (
-          <p className="mt-1.5 max-w-[62ch] font-sans text-[15px] leading-6 text-ink-secondary">
+          <p className="mt-2 max-w-[65ch] font-sans text-[15px] leading-6 text-ink-secondary">
             {description}
           </p>
         ) : null}
@@ -90,7 +90,7 @@ export function Feedback({ notice, error }: { notice?: string; error?: string })
   return (
     <div
       className={cn(
-        "mt-4 rounded-lg px-3.5 py-2.5 font-sans text-[13px] leading-5",
+        "pw-feedback mt-4 rounded-lg px-4 py-3.5 font-sans text-[14px] leading-6",
         error ? "bg-negative-soft text-negative-ink" : "bg-positive-soft text-positive-ink",
       )}
       role={error ? "alert" : "status"}
@@ -110,8 +110,8 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-md border-l-2 border-accent-bright/50 bg-raised/60 px-5 py-7 sm:px-7 sm:py-9">
-      <p className="font-sans text-[15px] font-semibold text-ink">{title}</p>
+    <div className="pw-empty rounded-xl bg-panel px-6 py-10 sm:px-8 sm:py-12">
+      <h2 className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink">{title}</h2>
       <p className="mt-1.5 max-w-[52ch] font-sans text-[14px] leading-6 text-ink-secondary">{body}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
@@ -119,7 +119,7 @@ export function EmptyState({
 }
 
 const LINK_BASE =
-  "inline-flex h-9 items-center justify-center gap-2 rounded-sm px-3.5 font-sans text-[13px] font-semibold transition-[background-color,border-color,transform] duration-150 active:scale-[0.99]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-sans text-[14px] font-semibold transition-colors duration-150";
 
 export function SecondaryLink({
   href,
@@ -135,7 +135,7 @@ export function SecondaryLink({
       href={href}
       className={cn(
         LINK_BASE,
-        "bg-raised ring-1 ring-inset ring-white/[0.08] text-ink hover:ring-white/[0.16] hover:bg-overlay",
+        "bg-raised text-ink-secondary hover:bg-overlay hover:text-ink",
         className,
       )}
     >
@@ -158,7 +158,7 @@ export function PrimaryLink({
       href={href}
       className={cn(
         LINK_BASE,
-        "primary hover:brightness-[1.06]",
+        "primary",
         className,
       )}
     >
@@ -169,7 +169,7 @@ export function PrimaryLink({
 
 /** Panels separate by a step in tone, not by an outline. */
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-md bg-panel", className)}>{children}</div>;
+  return <div className={cn("pw-panel min-w-0 rounded-xl bg-panel", className)}>{children}</div>;
 }
 
 export function PanelHeader({
@@ -182,11 +182,11 @@ export function PanelHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 px-4 pb-3 pt-4">
+    <div className="pw-panel-heading flex flex-wrap items-start justify-between gap-4 px-5 py-5 sm:px-6">
       <div className="min-w-0">
-        <h2 className="font-sans text-[15px] font-semibold text-ink">{title}</h2>
+        <h2 className="font-sans text-[17px] font-semibold text-ink">{title}</h2>
         {detail ? (
-          <p className="mt-0.5 font-sans text-[13px] leading-5 text-ink-secondary">{detail}</p>
+          <p className="mt-1.5 max-w-[58ch] font-sans text-[13px] leading-5 text-ink-secondary">{detail}</p>
         ) : null}
       </div>
       {action}

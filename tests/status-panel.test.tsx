@@ -39,9 +39,9 @@ describe("StatusPanel", () => {
 
     render(<StatusPanel />);
 
-    expect(screen.getByText("Checking the app health endpoint...")).toBeInTheDocument();
+    expect(screen.getByText("Checking the website connection.")).toBeInTheDocument();
     expect(await screen.findByText(/Connected in 12 ms/)).toBeInTheDocument();
-    expect(screen.getByText(/Service web responded/)).toBeInTheDocument();
+    expect(screen.getByText(/Last response at/)).toBeInTheDocument();
   });
 
   it("shows a warning when Supabase is not configured", async () => {
@@ -93,7 +93,7 @@ describe("StatusPanel", () => {
     render(<StatusPanel />);
 
     expect(await screen.findByText(/App health returned 503/)).toBeInTheDocument();
-    expect(screen.getByText("The app health endpoint did not respond.")).toBeInTheDocument();
+    expect(screen.getByText("The website did not respond.")).toBeInTheDocument();
   });
 
   it("shows a network failure", async () => {
@@ -102,6 +102,6 @@ describe("StatusPanel", () => {
     render(<StatusPanel />);
 
     expect(await screen.findByText("network down")).toBeInTheDocument();
-    expect(screen.getByText("The Supabase health endpoint did not respond.")).toBeInTheDocument();
+    expect(screen.getByText("The account service did not respond.")).toBeInTheDocument();
   });
 });

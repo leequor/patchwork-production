@@ -154,7 +154,7 @@ export function CommandPalette({
       />
 
       <div
-        className="command-palette relative w-full max-w-[560px] overflow-hidden rounded-lg bg-panel shadow-float ring-1 ring-inset ring-white/[0.08]"
+        className="pw-command-dialog command-palette relative"
       >
         <div className="flex items-center gap-3 border-b border-hairline px-4">
           <Search className="h-4 w-4 shrink-0 text-ink-tertiary" aria-hidden="true" />
@@ -166,16 +166,16 @@ export function CommandPalette({
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Search tickets, customers, pages…"
+            placeholder="Find a page or search tickets"
             aria-label="Search Patchwork"
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={results.length > 0}
             aria-controls="command-palette-results"
             aria-activedescendant={results.length > 0 ? `command-option-${active}` : undefined}
-            className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-faint"
+            className="h-14 min-w-0 flex-1 rounded bg-transparent text-[15px] text-ink placeholder:text-ink-faint focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-bright"
           />
-          <kbd className="rounded bg-raised ring-1 ring-inset ring-white/[0.07] px-1.5 py-0.5 font-mono text-[10px] text-ink-faint">
+          <kbd className="rounded bg-raised ring-1 ring-inset ring-white/[0.07] px-1.5 py-0.5 font-mono text-[12px] text-ink-faint">
             ESC
           </kbd>
         </div>
@@ -216,7 +216,7 @@ export function CommandPalette({
                   <span className="block truncate text-[13px] font-medium text-ink">
                     {result.label}
                   </span>
-                  <span className="block truncate text-[11px] text-ink-tertiary">
+                  <span className="block truncate text-[13px] text-ink-tertiary">
                     {result.meta}
                   </span>
                 </span>
@@ -233,7 +233,7 @@ export function CommandPalette({
           ) : null}
         </ul>
 
-        <div className="flex items-center gap-4 border-t border-hairline px-4 py-2.5 text-[11px] text-ink-faint">
+        <div className="flex items-center gap-4 border-t border-hairline px-4 py-2.5 text-[13px] text-ink-faint">
           <span className="flex items-center gap-1.5">
             <CornerDownLeft className="h-3 w-3" aria-hidden="true" /> open
           </span>

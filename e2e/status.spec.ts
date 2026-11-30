@@ -10,7 +10,7 @@ test("health endpoints report the app and Supabase as ready", async ({ page, req
   expect((await supabase.json()).status).toBe("connected");
 
   await page.goto("/status");
-  await expect(page.getByText("Next.js app", { exact: true })).toBeVisible();
-  await expect(page.getByText("Supabase connection", { exact: true })).toBeVisible();
+  await expect(page.getByText("Website", { exact: true })).toBeVisible();
+  await expect(page.getByText("Account service", { exact: true })).toBeVisible();
   await expect(page.getByText(/Connected in \d+ ms/)).toBeVisible();
 });

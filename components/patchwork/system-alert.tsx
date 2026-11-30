@@ -12,7 +12,7 @@ export function SystemAlert({
   return (
     <div
       role="alert"
-      className="flex items-start gap-3 rounded-sm border border-negative/30 bg-negative-soft px-4 py-3.5"
+      className="flex items-start gap-3 pw-feedback rounded-lg bg-negative-soft px-4 py-3.5"
     >
       <TriangleAlert
         aria-hidden="true"

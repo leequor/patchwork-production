@@ -1,86 +1,19 @@
 import type { Metadata } from "next";
-
 import { StatusPanel } from "@/components/landing/status-panel";
 import { SiteFooter, SiteHeader } from "@/components/patchwork/site-frame";
-
-export const metadata: Metadata = {
-  title: "System status",
-};
-
-const RUNBOOK = [
-  {
-    title: "The app is unreachable",
-    body: "Check the deployment is live and that /api/health returns 200, then run the checks again.",
-  },
-  {
-    title: "Supabase is unavailable",
-    body: "Confirm the project URL and anon key on the deployment, then re-run the check.",
-  },
-  {
-    title: "Before service",
-    body: "Open this page on the front-desk machine so both checks are warm before customers arrive.",
-  },
+export const metadata: Metadata = { title: "System status" };
+const HELP = [
+  { title: "Website unavailable", body: "Refresh the page and check your internet connection. If the issue continues, try again later." },
+  { title: "Account service unavailable", body: "Staff sign-in may be temporarily unavailable. Try again later or contact your manager." },
+  { title: "Need help with a repair?", body: "Contact the shop and provide the ticket number on your receipt." },
 ];
-
 export default function StatusPage() {
-  return (
-    <main className="min-h-[100dvh]">
-      <div className="mx-auto w-full max-w-[1040px] px-5 pb-10 sm:px-8">
-        <SiteHeader className="pt-6 sm:pt-8" back={{ href: "/track", label: "Back" }}
-          action={{ href: "/", label: "Back to desk" }} />
-
-        <div className="grid items-center gap-8 pt-14 sm:pt-20 lg:grid-cols-[.85fr_1.15fr] lg:gap-12">
-          <section>
-            <h1 className="rise display max-w-[18ch] text-[clamp(40px,6vw,72px)] text-ink">
-              System status
-            </h1>
-            <p
-              className="rise mt-5 max-w-[54ch] font-sans text-[17px] leading-[1.55] text-ink-secondary"
-              style={{ animationDelay: "70ms" }}
-            >
-              Check whether the desk is online and the shop can reach your repair record.
-            </p>
-          </section>
-
-          <section
-            aria-label="Health checks"
-            className="rise overflow-hidden rounded-md bg-panel"
-            style={{ animationDelay: "130ms" }}
-          >
-            <div className="claim-stub">
-              <h2>Live checks</h2>
-              <span>Service record</span>
-            </div>
-            <div className="p-4 sm:p-5"><StatusPanel /></div>
-          </section>
-        </div>
-
-        <section className="mt-12">
-          <h2 className="rise display-tight text-[24px] text-ink">If a check fails</h2>
-          <ol className="mt-4 border-t border-hairline">
-            {RUNBOOK.map((item, index) => (
-              <li
-                key={item.title}
-                className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 border-b border-hairline py-4 sm:grid-cols-[2rem_minmax(0,220px)_minmax(0,1fr)] sm:gap-4"
-              >
-                <span className="figure row-span-2 text-[13px] text-ink-faint sm:row-span-1">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="font-sans text-[15px] font-medium text-ink">{item.title}</p>
-                <p className="col-start-2 font-sans text-[14px] leading-6 text-ink-secondary sm:col-start-3">
-                  {item.body}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <p className="mt-6 font-sans text-[13px] text-ink-tertiary">
-          Reload this page to run both checks again.
-        </p>
-
-        <SiteFooter className="mt-12" />
-      </div>
-    </main>
-  );
+  return <main className="utility-page"><div className="atelier-frame">
+    <SiteHeader className="atelier-header" back={{ href: "/track", label: "Back to tracking" }} />
+    <div className="utility-heading"><h1>System status</h1><p>Check the website and account service.</p></div>
+    <div className="status-layout">
+      <section className="status-checks" aria-labelledby="checks-heading"><div className="flex flex-wrap items-center justify-between gap-4"><h2 id="checks-heading">Connection checks</h2><a href="/status" className="tap min-h-11 rounded-lg bg-raised px-4 text-[14px]">Check again</a></div><StatusPanel /></section>
+      <section className="status-help"><h2>If a check fails</h2><ol>{HELP.map(item=><li key={item.title}><p>{item.title}</p><p>{item.body}</p></li>)}</ol></section>
+    </div><SiteFooter compact />
+  </div></main>;
 }

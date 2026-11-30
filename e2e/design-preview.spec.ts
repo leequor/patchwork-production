@@ -33,7 +33,7 @@ test("workspace sections and sample details stay in the local preview without si
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`${path.replaceAll("/", "\\/")}$`));
     await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
-    await expect(page.getByText(/fixture data · preview only/i)).toBeVisible();
+    await expect(page.getByText(/Sample data. Read-only preview; changes are disabled./i)).toBeVisible();
   }
 });
 
@@ -55,14 +55,14 @@ test("every sidebar destination collapses on mouse leave after clicking", async 
     ["Invoices", "/design-preview/invoices"],
     ["Team", "/design-preview/team"],
     ["New intake", "/design-preview/tickets/new"],
-    ["Mission control", "/design-preview/workspace"],
+    ["Overview", "/design-preview/workspace"],
     ["Patchwork home", "/design-preview/workspace"],
   ]) {
     await rail.hover({ position: { x: 28, y: 240 } });
     await expect.poll(expanded).toBe(true);
     await rail.getByRole("link", { name: label, exact: true }).click();
     await page.waitForURL(`**${path}`);
-    if (label === "Mission control") {
+    if (label === "Overview") {
       // This route mounts a new shell and loads the stage after the URL changes.
       // Exercise its rail, not the outgoing intake shell or a partially mounted page.
       // First paint of the lazy 3D chunk took over 6 s on the hosted software renderer.

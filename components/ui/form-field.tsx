@@ -1,5 +1,4 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
-
 import { cn } from "@/lib/utils";
 
 export type FormFieldProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -8,73 +7,25 @@ export type FormFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   hint?: string;
   error?: string;
   labelExtra?: ReactNode;
-  /** Sits inside the field's right edge — a reveal toggle, a unit, an icon. */
   trailing?: ReactNode;
 };
 
-export function FormField({
-  id,
-  label,
-  hint,
-  error,
-  labelExtra,
-  trailing,
-  className,
-  ...inputProps
-}: FormFieldProps) {
-  const describedBy =
-    [hint ? `${id}-hint` : null, error ? `${id}-error` : null]
-      .filter(Boolean)
-      .join(" ") || undefined;
-
+export function FormField({ id, label, hint, error, labelExtra, trailing, className, ...inputProps }: FormFieldProps) {
+  const describedBy = [hint ? id + "-hint" : null, error ? id + "-error" : null].filter(Boolean).join(" ") || undefined;
   return (
-    <div className="space-y-2">
-      <div className="flex items-baseline justify-between gap-3">
-        <label
-          htmlFor={id}
-          className="font-sans text-[13px] font-medium text-ink"
-        >
-          {label}
-        </label>
-        {labelExtra ? (
-          <span className="font-sans text-[13px] text-ink-secondary">{labelExtra}</span>
-        ) : hint ? (
-          <span id={`${id}-hint`} className="font-sans text-[13px] text-ink-secondary">
-            {hint}
-          </span>
-        ) : null}
+    <div className="pw-field space-y-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <label htmlFor={id} className="text-[14px] font-medium text-ink">{label}</label>
+        {labelExtra ? <span className="text-[13px] text-ink-secondary">{labelExtra}</span> : null}
       </div>
       <div className="relative">
-        <input
-          id={id}
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy}
-          className={cn(
-            "h-11 w-full rounded-sm border border-hairline-strong bg-[#07060d] px-3 font-sans text-[16px] text-ink",
-            "shadow-[inset_0_1px_2px_rgba(0,0,0,0.9)] outline-none",
-            "transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "placeholder:text-ink-tertiary hover:ring-white/[0.16]",
-            "focus:border-accent/70 focus:shadow-[inset_0_1px_2px_rgba(0,0,0,0.9),0_0_0_3px_rgba(110,92,247,0.20)] focus-visible:outline-none",
-            error ? "border-negative focus:border-negative" : null,
-            trailing ? "pr-11" : null,
-            className,
-          )}
-          {...inputProps}
-        />
-        {trailing ? (
-          <span className="absolute inset-y-0 right-1 flex items-center">{trailing}</span>
-        ) : null}
+        <input id={id} aria-invalid={Boolean(error)} aria-describedby={describedBy}
+          className={cn("field-inset h-11 w-full min-w-0 rounded-lg border border-hairline-strong bg-sunken px-3.5 text-[16px] text-ink transition-colors duration-150 placeholder:text-ink-tertiary hover:border-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright disabled:cursor-not-allowed disabled:opacity-55 read-only:text-ink-secondary", error ? "border-negative focus-visible:outline-negative" : null, trailing ? "pr-12" : null, className)}
+          {...inputProps} />
+        {trailing ? <span className="absolute inset-y-0 right-0 flex items-center">{trailing}</span> : null}
       </div>
-      {hint && labelExtra ? (
-        <p id={`${id}-hint`} className="font-sans text-[13px] leading-5 text-ink-secondary">
-          {hint}
-        </p>
-      ) : null}
-      {error ? (
-        <p id={`${id}-error`} role="alert" className="font-sans text-[13px] leading-5 text-negative">
-          {error}
-        </p>
-      ) : null}
+      {hint ? <p id={id + "-hint"} className="text-[13px] leading-5 text-ink-secondary">{hint}</p> : null}
+      {error ? <p id={id + "-error"} role="alert" className="text-[13px] leading-5 text-negative-ink">{error}</p> : null}
     </div>
   );
 }

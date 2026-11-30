@@ -16,11 +16,11 @@ export type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Mission control", short: "Bench overview", icon: LayoutGrid },
+  { href: "/", label: "Overview", short: "Repair overview", icon: LayoutGrid },
   { href: "/tickets", label: "Tickets", short: "Repair queue", icon: Ticket },
   { href: "/customers", label: "Customers", short: "People and devices", icon: Users },
   { href: "/inventory", label: "Inventory", short: "Parts and stock", icon: Boxes },
-  { href: "/invoices", label: "Invoices", short: "Ledger and payments", icon: Receipt },
+  { href: "/invoices", label: "Invoices", short: "Invoices and payments", icon: Receipt },
   { href: "/team", label: "Team", short: "Staff and access", icon: ShieldCheck },
 ];
 

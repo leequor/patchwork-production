@@ -23,13 +23,13 @@ beforeEach(() => {
 });
 
 describe("ResetPasswordPage", () => {
-  it("explains how to configure Supabase when it is missing", async () => {
+  it("explains an unavailable account service without exposing configuration", async () => {
     mocks.isSupabaseConfigured.mockReturnValue(false);
 
     render(await ResetPasswordPage());
 
-    expect(screen.getByText("Supabase is not connected yet")).toBeInTheDocument();
-    expect(screen.getByText(".env.local")).toBeInTheDocument();
+    expect(screen.getByText("Password reset unavailable")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("account service reconnects");
     expect(mocks.getCurrentUser).not.toHaveBeenCalled();
   });
 
@@ -39,7 +39,7 @@ describe("ResetPasswordPage", () => {
 
     render(await ResetPasswordPage());
 
-    expect(screen.getByText("This link has expired")).toBeInTheDocument();
+    expect(screen.getByText("Reset link unavailable")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /request a new reset link/i })).toHaveAttribute(
       "href",
       "/forgot-password",

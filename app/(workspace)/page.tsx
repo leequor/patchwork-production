@@ -5,7 +5,7 @@ import { getDashboardData } from "@/lib/repair/queries";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Mission control" };
+export const metadata: Metadata = { title: "Overview" };
 
 export default async function DashboardPage() {
   const data = await getDashboardData();

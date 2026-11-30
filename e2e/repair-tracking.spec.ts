@@ -9,7 +9,7 @@ test("a staff intake and status update reach the customer's claim check", async 
   await page.getByLabel("Email").fill(demoUsers.admin);
   await page.getByLabel("Password", { exact: true }).fill(demoPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("heading", { name: "Mission control" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
 
   await page.goto("/tickets/new?mode=new");
   await page.getByLabel("Customer name").fill("Repair Test");
@@ -21,7 +21,7 @@ test("a staff intake and status update reach the customer's claim check", async 
   const ticketNumber = page.getByRole("heading", { level: 1, name: /^PW-/ });
   await expect(ticketNumber).toBeVisible();
   const number = await ticketNumber.innerText();
-  const code = await page.locator('dt:text-is("Tracking") + dd').innerText();
+  const code = await page.locator('dt:text-is("Tracking code") + dd').innerText();
 
   const update = "The replacement screen passed its bench test.";
   await page.getByLabel("Move status").selectOption("ready");

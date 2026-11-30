@@ -24,6 +24,7 @@ export function SubmitButton({
       className={cn("w-full", className)}
       disabled={pending}
       aria-live="polite"
+      aria-busy={pending}
     >
       {pending ? (
         <>

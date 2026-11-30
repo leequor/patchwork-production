@@ -14,10 +14,9 @@ export default function ForgotPasswordPage() {
   return (
     <AuthCard
       title="Reset your password"
-      description="Enter your account email. If it matches, a single-use reset link is sent."
+      description="Enter the email address for your staff account."
       footer={
         <p>
-          Remembered it?{" "}
           <Link href="/login" className={linkClass}>
             Back to sign in
           </Link>

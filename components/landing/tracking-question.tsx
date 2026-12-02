@@ -29,10 +29,11 @@ export function TrackingQuestion({ question, children }: { question: string; chi
     details.toggleAttribute("data-closing", !opening);
     const to = opening ? details.offsetHeight : summary.offsetHeight;
     const style = getComputedStyle(details);
+    const duration = style.getPropertyValue("--duration-base").trim();
     const motion = details.animate(
       { height: [`${from}px`, `${to}px`] },
       {
-        duration: parseFloat(style.getPropertyValue("--duration-base")),
+        duration: parseFloat(duration) * (duration.endsWith("ms") ? 1 : 1000),
         easing: style.getPropertyValue("--ease-out").trim(),
       },
     );

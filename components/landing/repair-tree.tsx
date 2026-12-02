@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -26,6 +26,10 @@ export function RepairTree({ className, controlPosition }: { className: string; 
   const reduced = usePrefersReducedMotion();
   const player = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const attachPlayer = useCallback((video: HTMLVideoElement | null) => {
+    player.current = video;
+    if (video) setPlaying(!video.paused);
+  }, []);
 
   function togglePlayback() {
     const video = player.current;
@@ -48,7 +52,7 @@ export function RepairTree({ className, controlPosition }: { className: string; 
           />
         ) : (
           <video
-            ref={player}
+            ref={attachPlayer}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onLoadedData={(event) => setPlaying(!event.currentTarget.paused)}
@@ -68,6 +72,7 @@ export function RepairTree({ className, controlPosition }: { className: string; 
         <button
           type="button"
           onClick={togglePlayback}
+          data-motion="toggle"
           aria-label={playing ? "Pause garden film" : "Play garden film"}
           title={playing ? "Pause garden film" : "Play garden film"}
           className={`absolute z-20 grid size-11 place-items-center rounded-full bg-canvas/80 text-ink ring-1 ring-inset ring-white/20 transition-colors hover:bg-raised ${controlPosition}`}

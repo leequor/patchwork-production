@@ -63,7 +63,7 @@ export default async function TicketsPage({ searchParams }: { searchParams: Sear
             {staff.map((member) => <option key={member.id} value={member.id}>{member.full_name || member.email}</option>)}
           </SelectField>
           <div className="flex flex-wrap items-center gap-2 sm:col-span-2 xl:col-span-1">
-            <button type="submit" className="primary inline-flex h-11 items-center justify-center rounded px-4 text-[14px] font-semibold">Apply filters</button>
+            <button type="submit" data-motion="primary" className="primary inline-flex h-11 items-center justify-center rounded px-4 text-[14px] font-semibold">Apply filters</button>
             {active ? <SecondaryLink href="/tickets">Clear</SecondaryLink> : null}
           </div>
         </form>

@@ -6,6 +6,8 @@ import { ShiftBoard } from "@/components/auth/shift-board";
 import { RepairTree } from "@/components/landing/repair-tree";
 import { Logo } from "@/components/ui/logo";
 
+import "./auth-garden.css";
+
 /** The staff counterfoil belongs to the same garden as the customer claim check. */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
@@ -18,7 +20,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <Link href="/status">System status</Link>
         </div>
         <div className="auth-garden-copy rise">
-          <h1>Repair<br />workspace</h1>
+          <h1>Repair workspace</h1>
           <p>Manage repairs, customers, parts, and invoices.</p>
           <Link href="/track">Track a repair <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>

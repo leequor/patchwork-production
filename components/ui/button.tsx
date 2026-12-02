@@ -34,11 +34,11 @@ export function Button({
   return (
     <button
       type={type}
+      data-motion={variant === "primary" ? "primary" : "secondary"}
       className={cn(
         "inline-flex select-none items-center justify-center gap-2 rounded-lg font-sans font-semibold",
-        "transition-[background-color,border-color,color,filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright",
-        "active:translate-y-px disabled:pointer-events-none",
+        "disabled:pointer-events-none",
         VARIANTS[variant],
         SIZES[size],
         className,

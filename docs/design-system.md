@@ -166,7 +166,8 @@ Two uncached checks report the website and account service; the latter checks Su
 - Left plate: the Sakura garden, shop mark and links to tracking and system status. The dark form has the matching staff-copy counterfoil; the live counter board follows it.
 - The counter board reads `/api/health` and `/api/health/supabase` on load and prints a word plus a
   figure. Nothing on it is invented; a failed check says so.
-- Below `md` the garden becomes a short masthead above the form.
+- The garden uses a compact single-line title, a brighter Sakura render and localized header/caption scrims so the canopy and trunk remain exposed. Scoped rules live in `components/auth/auth-garden.css`.
+- Below `md` the garden becomes a short masthead above the form; the sign-in action stays within a 390×844 viewport.
 
 ### Workspace
 
@@ -191,6 +192,8 @@ Two uncached checks report the website and account service; the latter checks Su
   170 ms for search and 180 ms for the mobile drawer. Press and colour feedback stays near 130 ms;
   ease out with `cubic-bezier(0.22, 1, 0.36, 1)`.
 - The scene is the one authored moment: springs for the pointer, damped easing for the explode.
+- Every native button receives brief press feedback. `app/button-motion.css` adds purpose-specific `data-motion` treatments: primary compression/arrow advance, secondary lift/settle, navigation trace, compact icon press, close/retry turns, toggle state, filter trace and copy confirmation. Queue selections and dismissal scrims stay spatially fixed.
+- Motion uses CSS transitions so it can reverse immediately; press feedback is 130ms and icon/trace motion is 180ms. Fine-pointer hover is gated; keyboard focus stays stationary. Disabled and busy controls stop moving immediately. Reduced motion removes control and icon transforms while retaining brief colour/opacity feedback.
 - Never `transition: all`; name the properties.
 - `prefers-reduced-motion` removes travel, parallax and drift while keeping opacity and colour.
   Overlay entrances reduce to an opacity change, and the workspace drawer stays in place.

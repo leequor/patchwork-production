@@ -47,6 +47,7 @@ function QueueRow({
       ref={rowRef}
       type="button"
       role="option"
+      data-motion="selection"
       aria-selected={active}
       tabIndex={active ? 0 : -1}
       onClick={onSelect}
@@ -189,6 +190,7 @@ export function MissionControl({
             key={view}
             type="button"
             aria-pressed={mobileView === view}
+            data-motion="filter"
             onClick={() => setMobileView(view)}
             className={cn(
                "h-10 flex-1 rounded text-[13px] font-medium capitalize transition-colors",

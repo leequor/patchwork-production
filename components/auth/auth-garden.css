@@ -1,0 +1,125 @@
+/* Keep the Sakura in full light; shade only the header and caption.
+   Scoped selectors also preserve this composition after shared responsive rules. */
+.atelier-auth .auth-garden {
+  padding: 28px 32px 32px;
+  background: #08070c;
+}
+
+.atelier-auth .auth-garden .tracker-film video,
+.atelier-auth .auth-garden .tracker-film img {
+  object-position: 60% 46%;
+  filter: brightness(1.14) saturate(1.05);
+}
+
+/* The wide film places its trunk right of centre; the still has its own crop. */
+.atelier-auth .auth-garden .tracker-film video {
+  object-position: 96% 46%;
+}
+
+.atelier-auth .auth-garden .tracker-scrim {
+  background:
+    linear-gradient(180deg, rgba(9, 8, 15, .72), transparent 17%),
+    radial-gradient(ellipse 75% 36% at 0 100%, rgba(9, 8, 15, .92), rgba(9, 8, 15, .7) 42%, transparent 100%),
+    linear-gradient(0deg, rgba(9, 8, 15, .5), transparent 22%);
+}
+
+.atelier-auth .auth-garden-header {
+  position: relative;
+  z-index: 1;
+}
+
+.atelier-auth .auth-garden-copy {
+  position: relative;
+  max-width: 34ch;
+  padding-top: 0;
+}
+
+.atelier-auth .auth-garden-copy h1 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.atelier-auth .auth-garden-copy > p {
+  max-width: 30ch;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #d4c9df;
+}
+
+.atelier-auth .auth-garden-copy > a {
+  min-height: 44px;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.atelier-auth .auth-playback {
+  top: auto;
+  right: 28px;
+  bottom: 28px;
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .atelier-auth .auth-garden { padding: 24px; }
+  .atelier-auth .auth-garden .tracker-film video { object-position: 84% 46%; }
+  .atelier-auth .auth-garden-header { gap: 12px; }
+  .atelier-auth .auth-garden-header > a { font-size: 12px; }
+  .atelier-auth .auth-garden-copy { max-width: 27ch; }
+  .atelier-auth .auth-garden-copy > p { max-width: 25ch; }
+  .atelier-auth .auth-playback { right: 20px; bottom: 24px; }
+}
+
+@media (max-width: 767px) {
+  .atelier-auth .auth-garden {
+    min-height: 284px;
+    padding: 8px 16px 16px;
+    border-radius: 14px;
+  }
+
+  .atelier-auth .auth-garden .tracker-film {
+    inset: 0 0 24px;
+    height: auto;
+  }
+
+  .atelier-auth .auth-garden .tracker-film video,
+  .atelier-auth .auth-garden .tracker-film img {
+    object-position: 62% 42%;
+  }
+
+  .atelier-auth .auth-garden .tracker-scrim {
+    height: 100%;
+    background:
+      linear-gradient(180deg, rgba(9, 8, 15, .78), transparent 23%),
+      linear-gradient(0deg, #08070c 8%, transparent 29%);
+  }
+
+  .atelier-auth .auth-garden-copy { max-width: none; }
+  .atelier-auth .auth-garden-copy h1 { font-size: 24px; line-height: 1.2; }
+
+  .atelier-auth .auth-playback {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .atelier-auth .auth-form-column {
+    margin-top: 0;
+    padding: 8px 0 20px;
+  }
+
+  .atelier-auth .auth-counterfoil > .claim-stub { padding: 14px 24px; }
+  .atelier-auth .auth-counterfoil-content { padding: 24px; }
+  .atelier-auth .auth-counterfoil-content h2 { font-size: 30px; }
+  .atelier-auth .auth-counterfoil-content .mt-7 { margin-top: 20px; }
+  .atelier-auth .auth-counterfoil-content .border-t { margin-top: 16px; padding-top: 8px; }
+}
+
+@media (max-width: 359px) {
+  .atelier-auth .auth-garden { min-height: 264px; padding-inline: 12px; }
+  .atelier-auth .auth-garden-header { gap: 8px; }
+  .atelier-auth .auth-garden-header > a { font-size: 11px; }
+  .atelier-auth .auth-counterfoil > .claim-stub { padding-inline: 20px; }
+  .atelier-auth .auth-counterfoil-content { padding: 22px 20px; }
+}

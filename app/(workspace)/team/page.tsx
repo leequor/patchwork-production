@@ -66,7 +66,7 @@ export default async function TeamPage({ searchParams }: {
                               {isOwner ? <option value="superadmin">Owner</option> : null}
                               <option value="admin">Manager</option><option value="user">Technician</option>
                             </SelectControl>
-                            <button type="submit" className="inline-flex h-11 shrink-0 items-center justify-center rounded bg-raised px-3 text-[14px] font-medium text-ink transition-colors hover:bg-overlay">Save</button>
+                            <button type="submit" data-motion="secondary" className="inline-flex h-11 shrink-0 items-center justify-center rounded bg-raised px-3 text-[14px] font-medium text-ink transition-colors hover:bg-overlay">Save</button>
                           </form>
                         ) : <span className="block text-[13px] text-ink-secondary md:text-right">{member.role === "superadmin" ? "Owner-managed" : "Manager-managed"}</span>}
                       </td>

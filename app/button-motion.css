@@ -1,0 +1,162 @@
+/* Shared feedback, then semantic motion. Keep these rules after globals.css.
+   Native buttons always respond; data-motion gives repeated actions one grammar. */
+:is(button, a.primary, a.docket-submit, a[data-motion]) {
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(button, a.primary, a.docket-submit, a[data-motion]):focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+/* Pointer presses compress immediately. Keyboard focus stays in place. */
+button:not([data-motion]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: scale(.98);
+  opacity: .88;
+}
+
+:is([data-motion="primary"], .primary, .docket-submit):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: translateY(1px) scale(.97);
+  opacity: .94;
+}
+
+[data-motion="secondary"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: translateY(1px) scale(.99);
+}
+
+:is([data-motion="icon"], [data-motion="close"]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: scale(.92);
+}
+
+[data-motion="toggle"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: scale(.95);
+}
+
+[data-motion="filter"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: scale(.975);
+}
+
+[data-motion="copy"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active:not(:focus-visible) {
+  transform: scale(.96);
+}
+
+/* High-frequency rows and full-screen dismissal surfaces must not shift. */
+:is([data-motion="selection"], [data-motion="scrim"]):active:not(:focus-visible) {
+  transform: none;
+}
+[data-motion="scrim"]:active { opacity: 1; }
+[data-motion="copy"][data-copied="true"] { color: var(--positive); }
+
+:is([data-motion="primary"], [data-motion="secondary"], [data-motion="navigation"], [data-motion="close"], [data-motion="toggle"], [data-motion="filter"], [data-motion="icon"], [data-motion="retry"]):is(button, a) > svg,
+[data-motion="navigation"] > span > svg {
+  transition: transform 180ms var(--ease-out), opacity 130ms ease;
+}
+
+/* A trace for navigation and selected filters, without moving their labels. */
+:is(a[data-motion="navigation"], [data-motion="filter"]) { position: relative; }
+:is(a[data-motion="navigation"], [data-motion="filter"])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  height: 1px;
+  inset: auto 12px 4px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(.45);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-out), opacity 130ms ease;
+}
+[data-motion="filter"]:is([aria-selected="true"], [aria-pressed="true"])::after {
+  transform: scaleX(1);
+  opacity: .65;
+}
+[data-motion="toggle"][aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+[data-motion="toggle"][aria-pressed="true"] > svg { transform: scale(.9); }
+
+@media (hover: hover) and (pointer: fine) {
+  button:not([data-motion]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible, :active) {
+    opacity: .92;
+  }
+  :is([data-motion="secondary"], [data-motion="copy"]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible, :active) {
+    transform: translateY(-1px);
+  }
+  :is([data-motion="primary"], .docket-submit):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible) > svg:last-child {
+    transform: translateX(3px);
+  }
+  [data-motion="navigation"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible) > svg,
+  [data-motion="navigation"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible) > span > svg {
+    transform: translateX(2px);
+  }
+  [data-motion="navigation"][data-direction="back"]:hover:not(:focus-visible) > svg { transform: translateX(-3px); }
+  :is(a[data-motion="navigation"], [data-motion="filter"]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible)::after {
+    transform: scaleX(1);
+    opacity: .65;
+  }
+  [data-motion="close"]:hover:not(:focus-visible) > svg { transform: rotate(90deg); }
+  [data-motion="retry"]:hover:not(:focus-visible) > svg { transform: rotate(45deg); }
+  [data-motion="icon"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible) > svg { transform: scale(1.1); }
+  [data-motion="toggle"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover:not(:focus-visible) > svg { opacity: .75; }
+}
+
+/* Cancel legacy hover transforms on touch, including nested public-page arrows. */
+@media (hover: none), (pointer: coarse) {
+  .docket-submit:hover svg,
+  .garden-note > a:hover span,
+  [data-motion="navigation"]:hover > svg {
+    transform: none;
+  }
+}
+
+/* Disabled controls and every control inside a busy form stay still in every state. */
+:is(button, a.primary, a.docket-submit, a[data-motion]):is(:disabled, [aria-disabled="true"], [aria-busy="true"]),
+[aria-busy="true"] :is(button, a.primary, a.docket-submit, a[data-motion]) {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition: none !important;
+}
+:is(button, a.primary, a.docket-submit, a[data-motion]):is(:disabled, [aria-disabled="true"], [aria-busy="true"]) svg,
+[aria-busy="true"] :is(button, a.primary, a.docket-submit, a[data-motion]) svg {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition: none !important;
+}
+:is(button, a.primary, a.docket-submit, a[data-motion]):is(:disabled, [aria-disabled="true"], [aria-busy="true"])::after,
+[aria-busy="true"] :is(button, a.primary, a.docket-submit, a[data-motion])::after {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition: none !important;
+}
+
+/* Keep focus and immediate colour/opacity feedback; remove every motion path,
+   including older utility transforms and the garden's nested arrow. */
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a.primary, a.docket-submit, a[data-motion]),
+  :is(button, a.primary, a.docket-submit, a[data-motion]):is(:hover, :active, :focus-visible),
+  :is(button, a.primary, a.docket-submit, a[data-motion]) > svg,
+  :is(button, a.primary, a.docket-submit, a[data-motion]):is(:hover, :active, [aria-expanded="true"], [aria-pressed="true"]) > svg,
+  [data-motion="navigation"] > span > svg,
+  [data-motion="navigation"]:hover > span > svg,
+  .garden-note > a span,
+  .garden-note > a:hover span,
+  :is(a[data-motion="navigation"], [data-motion="filter"])::after,
+  :is(a[data-motion="navigation"], [data-motion="filter"]):is(:hover, [aria-selected="true"], [aria-pressed="true"])::after {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    transition-property: opacity, background-color, border-color, color;
+    transition-duration: 100ms;
+  }
+}

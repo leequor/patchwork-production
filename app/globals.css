@@ -613,12 +613,25 @@
 .tracker-questions h2 { font-size: clamp(36px, 4vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -.04em; }
 .tracker-questions > div:first-child > p { max-width: 30ch; margin-top: 24px; font-size: 16px; line-height: 1.6; color: var(--ink-secondary); }
 .question-list { display: flex; flex-direction: column; gap: 8px; }
-.question-list details { background: #151121; border-radius: 8px; }
-.question-list summary { position: relative; padding: 22px 54px 22px 24px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; }
+.question-list details { overflow: hidden; background: #151121; border-radius: 8px; }
+.question-list summary { position: relative; padding: 22px 54px 22px 24px; border-radius: inherit; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; touch-action: manipulation; transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out); }
 .question-list summary::-webkit-details-marker { display: none; }
-.question-list summary::after { content: "+"; position: absolute; right: 24px; top: 17px; font-size: 26px; font-weight: 400; color: #c9b4eb; }
-.question-list details[open] summary::after { content: "−"; }
-.question-list details > p { max-width: 59ch; padding: 0 24px 24px; font-size: 16px; line-height: 1.65; color: var(--ink-secondary); }
+.question-list summary::before, .question-list summary::after { content: ""; position: absolute; right: 24px; top: 50%; width: 12px; height: 2px; border-radius: 1px; background: #c9b4eb; transform: translateY(-50%); transition: transform var(--duration-base) var(--ease-out); }
+.question-list summary::before { transform: translateY(-50%) rotate(90deg); }
+.question-list details[open]:not([data-closing]) summary::before { transform: translateY(-50%) rotate(0deg); }
+.question-list summary:active:not(:focus-visible) { transform: scale(.988); }
+.question-list summary:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -4px; }
+.question-list summary:focus-visible::before, .question-list summary:focus-visible::after { transition: none; }
+.question-list .question-answer > p { max-width: 59ch; padding: 0 24px 24px; font-size: 16px; line-height: 1.65; color: var(--ink-secondary); }
+@media (hover: hover) and (pointer: fine) {
+  .question-list summary:hover { background-color: #211a32; }
+  .question-list summary:hover:not(:focus-visible)::after { transform: translateY(-50%) scaleX(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .question-list summary, .question-list summary::before, .question-list summary::after { transition: none; }
+  .question-list summary:active:not(:focus-visible) { transform: none; }
+  .question-list summary:hover:not(:focus-visible)::after { transform: translateY(-50%); }
+}
 .atelier-footer { margin-top: 0; padding-bottom: 24px; }
 .footer-garden { display: grid; grid-template-columns: 1fr 1fr; min-height: 286px; border-radius: 16px; overflow: hidden; background: var(--paper); color: var(--paper-ink); }
 .footer-image { position: relative; min-height: 286px; }
@@ -708,8 +721,8 @@
   .tracker-questions { grid-template-columns: 1fr; gap: 28px; padding-block: 76px; }
   .tracker-questions > div:first-child > p { margin-top: 18px; }
   .question-list summary { padding: 20px 46px 20px 20px; font-size: 16px; }
-  .question-list summary::after { right: 20px; }
-  .question-list details > p { padding-inline: 20px; }
+  .question-list summary::before, .question-list summary::after { right: 20px; }
+  .question-list .question-answer > p { padding-inline: 20px; }
   .footer-garden { grid-template-columns: 1fr; }
   .footer-image { min-height: 200px; }
   .footer-message { min-height: 235px; padding: 28px; }

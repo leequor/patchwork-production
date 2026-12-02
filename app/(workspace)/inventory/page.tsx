@@ -87,7 +87,7 @@ export default async function InventoryPage({ searchParams }: {
           <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
             <FormField id="inventory-search" name="q" type="search" label="Search inventory" defaultValue={params.q} placeholder="Part, SKU, category, or supplier" />
           </div>
-          <button type="submit" className="primary inline-flex h-11 items-center justify-center rounded px-4 text-[14px] font-semibold">Search</button>
+          <button type="submit" data-motion="primary" className="primary inline-flex h-11 items-center justify-center rounded px-4 text-[14px] font-semibold">Search</button>
           {params.q ? <SecondaryLink href={openForm ? "/inventory?new=1" : "/inventory"}>Clear</SecondaryLink> : null}
         </form>
 
@@ -131,11 +131,11 @@ export default async function InventoryPage({ searchParams }: {
                         {canManage ? <>
                           <form action={adjustStockAction}>
                             <input type="hidden" name="part_id" value={part.id} /><input type="hidden" name="delta" value="-1" />
-                            <button type="submit" disabled={part.stock === 0} className="grid h-11 w-11 place-items-center rounded border border-hairline-strong bg-raised text-ink-secondary transition-colors hover:bg-overlay hover:text-ink disabled:cursor-not-allowed disabled:opacity-40" aria-label={"Remove one " + part.name}><Minus aria-hidden="true" className="h-4 w-4" /></button>
+                            <button type="submit" data-motion="icon" disabled={part.stock === 0} className="grid h-11 w-11 place-items-center rounded border border-hairline-strong bg-raised text-ink-secondary transition-colors hover:bg-overlay hover:text-ink disabled:cursor-not-allowed disabled:opacity-40" aria-label={"Remove one " + part.name}><Minus aria-hidden="true" className="h-4 w-4" /></button>
                           </form>
                           <form action={adjustStockAction}>
                             <input type="hidden" name="part_id" value={part.id} /><input type="hidden" name="delta" value="1" />
-                            <button type="submit" className="grid h-11 w-11 place-items-center rounded border border-hairline-strong bg-raised text-ink-secondary transition-colors hover:bg-overlay hover:text-ink" aria-label={"Add one " + part.name}><Plus aria-hidden="true" className="h-4 w-4" /></button>
+                            <button type="submit" data-motion="icon" className="grid h-11 w-11 place-items-center rounded border border-hairline-strong bg-raised text-ink-secondary transition-colors hover:bg-overlay hover:text-ink" aria-label={"Add one " + part.name}><Plus aria-hidden="true" className="h-4 w-4" /></button>
                           </form>
                         </> : <span className="text-[13px] text-ink-secondary">Manager-managed</span>}
                       </div>

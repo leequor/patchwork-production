@@ -7,6 +7,7 @@ import { AmbientField } from "@/components/patchwork/ambient-field";
 import { PointerDust } from "@/components/patchwork/pointer-dust";
 
 import "./globals.css";
+import "./button-motion.css";
 
 /**
  * Two faces, both sourced for the job they do. Instrument Sans is drawn for

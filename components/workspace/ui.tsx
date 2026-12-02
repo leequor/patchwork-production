@@ -133,6 +133,7 @@ export function SecondaryLink({
   return (
     <Link
       href={href}
+      data-motion="secondary"
       className={cn(
         LINK_BASE,
         "bg-raised text-ink-secondary hover:bg-overlay hover:text-ink",
@@ -156,6 +157,7 @@ export function PrimaryLink({
   return (
     <Link
       href={href}
+      data-motion="primary"
       className={cn(
         LINK_BASE,
         "primary",

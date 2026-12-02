@@ -30,7 +30,7 @@ export default async function CustomersPage({ searchParams }: {
           <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
             <FormField id="customer-search" name="q" type="search" label="Search customers" defaultValue={params.q} placeholder="Name, email, phone, or company" />
           </div>
-          <button type="submit" className="primary inline-flex h-11 items-center justify-center rounded px-4 text-[14px] font-semibold">Search</button>
+          <button type="submit" data-motion="primary" className="primary inline-flex h-11 items-center justify-center rounded px-4 text-[14px] font-semibold">Search</button>
           {params.q ? <SecondaryLink href="/customers">Clear</SecondaryLink> : null}
         </form>
         {customers.length === 0 ? (

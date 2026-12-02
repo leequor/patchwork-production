@@ -42,6 +42,7 @@ export function PriceEditor({
         {!editing ? (
           <button
             ref={editButton}
+            data-motion="secondary"
             type="button"
             onClick={() => {
               setDraft((priceCents / 100).toFixed(2));
@@ -136,10 +137,10 @@ function PriceFields({
         {feedback}
       </p>
       <div className="grid grid-cols-2 gap-2">
-        <button type="submit" disabled={invalid || pending} className="primary min-h-11 rounded-md px-3 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright" aria-live="polite">
+        <button type="submit" data-motion="primary" disabled={invalid || pending} className="primary min-h-11 rounded-md px-3 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright" aria-live="polite">
           {pending ? "Saving..." : "Save"}
         </button>
-        <button type="button" onClick={onCancel} className="min-h-11 rounded-md bg-raised px-3 text-[13px] font-medium text-ink-secondary transition-colors hover:bg-overlay hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+        <button type="button" data-motion="secondary" onClick={onCancel} className="min-h-11 rounded-md bg-raised px-3 text-[13px] font-medium text-ink-secondary transition-colors hover:bg-overlay hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
           Cancel
         </button>
       </div>

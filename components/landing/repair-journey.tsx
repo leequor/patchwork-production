@@ -38,7 +38,7 @@ export function RepairJourney() {
       <div className="journey-sheet">
         <div className="journey-tabs" role="tablist" aria-label="Repair journey">
           {PHASES.map((item, index) => (
-            <button type="button" onClick={() => setActive(index)} key={item.status}
+            <button type="button" data-motion="filter" onClick={() => setActive(index)} key={item.status}
               ref={(node) => { tabs.current[index] = node; }}
               id={"journey-tab-" + index} role="tab" aria-selected={active === index}
               aria-controls="journey-panel" tabIndex={active === index ? 0 : -1}

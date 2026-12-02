@@ -58,7 +58,7 @@ export function TrackingView({ code, hasQuery, ticket, recordsDown, error, isSta
                     <input id="code" name="code" defaultValue={code} placeholder="TRACK10041"
                       aria-describedby="tracking-code-help" autoComplete="off" autoCapitalize="characters"
                       spellCheck={false} required className="claim-code" />
-                    <button type="submit" className="docket-submit">
+                    <button type="submit" data-motion="primary" className="docket-submit">
                       Check status <ArrowRight size={18} aria-hidden="true" />
                     </button>
                   </div>

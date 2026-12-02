@@ -56,6 +56,7 @@ export function SiteHeader({
           <Link
             key={item.href}
             href={item.href}
+            data-motion="navigation"
             className="tap font-sans text-[14px] text-ink-secondary transition-colors duration-150 hover:text-ink"
           >
             {item.label}
@@ -67,6 +68,7 @@ export function SiteHeader({
         {showSignIn ? (
           <Link
             href="/login"
+            data-motion="navigation"
             className="tap hidden font-sans text-[14px] text-ink-secondary transition-colors hover:text-ink sm:block"
           >
             Sign in
@@ -74,6 +76,7 @@ export function SiteHeader({
         ) : null}
         <Link
           href={action?.href ?? "/track"}
+          data-motion="primary"
           className="primary inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-[14px] font-medium transition-colors duration-150"
         >
           {action?.label ?? "Track a repair"}

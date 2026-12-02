@@ -250,6 +250,7 @@ export function WorkspaceShell({
                 href={href(item.href)}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
+                data-motion="navigation"
                 className={cn(
                   "relative flex h-10 items-center rounded text-[13px] font-medium transition-colors duration-150",
                   show ? "w-full" : "w-12",
@@ -315,6 +316,7 @@ export function WorkspaceShell({
               <button
                 type="submit"
                 aria-label="Log out"
+                data-motion="navigation"
                 title="Log out"
                 className={cn(
                   "flex h-9 items-center overflow-hidden rounded-sm text-[12px] text-ink-tertiary transition-colors duration-150 hover:bg-raised/60 hover:text-ink",
@@ -384,6 +386,7 @@ export function WorkspaceShell({
           <div className="flex h-full items-center gap-2 sm:gap-3">
             <button
               ref={mobileTriggerRef}
+              data-motion="toggle"
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
@@ -406,6 +409,7 @@ export function WorkspaceShell({
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
+              data-motion="secondary"
               className="flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded bg-panel text-left text-[12px] text-ink-tertiary ring-1 ring-inset ring-white/[0.06] transition-colors duration-150 hover:bg-raised hover:text-ink sm:w-[200px] sm:justify-start sm:px-3 lg:w-[260px]"
             >
               <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -417,6 +421,7 @@ export function WorkspaceShell({
 
             <Link
               href={href("/tickets/new")}
+              data-motion="primary"
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded bg-ink text-[12px] font-semibold text-canvas transition-colors duration-150 hover:bg-white active:translate-y-px sm:w-auto sm:px-3.5"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
@@ -426,6 +431,7 @@ export function WorkspaceShell({
             <div className="relative shrink-0" ref={profileRef}>
               <button
                 ref={profileTriggerRef}
+                data-motion="toggle"
                 type="button"
                 onClick={() => setProfileOpen((open) => !open)}
                 id="profile-trigger"
@@ -469,6 +475,7 @@ export function WorkspaceShell({
                   <div className="p-1.5">
                     <Link
                       href="/track"
+                      data-motion="navigation"
                       onClick={() => setProfileOpen(false)}
                       className="flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-[12px] text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                     >
@@ -479,6 +486,7 @@ export function WorkspaceShell({
                       <form action={logoutAction}>
                         <button
                           type="submit"
+                          data-motion="navigation"
                           className="flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-[12px] text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                         >
                           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -520,6 +528,7 @@ export function WorkspaceShell({
           <button
             type="button"
             aria-label="Close navigation overlay"
+            data-motion="scrim"
             tabIndex={-1}
             onClick={() => setMobileOpen(false)}
             className="mobile-nav-scrim absolute inset-0 bg-canvas/75 backdrop-blur-sm"
@@ -527,6 +536,7 @@ export function WorkspaceShell({
           <aside className="mobile-nav-panel absolute inset-y-0 left-0 w-[248px] border-r border-hairline bg-canvas shadow-float">
             <button
               ref={mobileCloseRef}
+              data-motion="close"
               data-mobile-nav-close
               type="button"
               aria-label="Close navigation"

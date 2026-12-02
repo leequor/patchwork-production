@@ -61,6 +61,7 @@ export function TicketIntakeForm({
                 mode === value ? "bg-overlay text-ink" : "text-ink-secondary hover:bg-raised hover:text-ink",
               )}
               aria-pressed={mode === value}
+              data-motion="filter"
             >
               {value === "existing" ? "Existing customer" : "New customer"}
             </button>

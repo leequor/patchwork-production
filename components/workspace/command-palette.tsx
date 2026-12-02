@@ -148,6 +148,7 @@ export function CommandPalette({
       <button
         type="button"
         aria-label="Close search overlay"
+        data-motion="scrim"
         tabIndex={-1}
         onClick={close}
         className="absolute inset-0 bg-canvas/70"

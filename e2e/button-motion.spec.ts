@@ -1,4 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+
+function hasTransform(locator: Locator) {
+  return locator.evaluate(element => {
+    const transform = getComputedStyle(element).transform;
+    return transform !== "none" && !new DOMMatrixReadOnly(transform).isIdentity;
+  });
+}
 
 test.describe("Button motion", () => {
   test("a primary action responds during a pointer press and returns to rest", async ({ page }) => {
@@ -11,13 +18,13 @@ test.describe("Button motion", () => {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
     try {
-      await expect(action).not.toHaveCSS("transform", "none");
+      await expect.poll(() => hasTransform(action)).toBe(true);
       await expect(action).toHaveCSS("transition-property", /transform/);
     } finally {
       await page.mouse.move(0, 0);
       await page.mouse.up();
     }
-    await expect(action).toHaveCSS("transform", "none");
+    await expect.poll(() => hasTransform(action)).toBe(false);
   });
 
   test("reduced motion keeps tracking controls still and avoids the garden video", async ({ page }) => {
@@ -28,12 +35,12 @@ test.describe("Button motion", () => {
     await expect(page.locator("video")).toHaveCount(0);
     const action = page.getByRole("button", { name: "Check status", exact: true });
     await action.hover();
-    await expect(action).toHaveCSS("transform", "none");
-    await expect(action.locator("svg")).toHaveCSS("transform", "none");
+    await expect.poll(() => hasTransform(action)).toBe(false);
+    await expect.poll(() => hasTransform(action.locator("svg"))).toBe(false);
     const box = await action.boundingBox();
     if (!box) throw new Error("Tracking action has no bounds");
     await page.mouse.down();
-    try { await expect(action).toHaveCSS("transform", "none"); } finally {
+    try { await expect.poll(() => hasTransform(action)).toBe(false); } finally {
       await page.mouse.move(0, 0);
       await page.mouse.up();
     }
@@ -65,10 +72,10 @@ test("disabled and busy actions stop their press motion immediately", async ({ p
     await action.hover();
     await page.mouse.down();
     try {
-      await expect(action).not.toHaveCSS("transform", "none");
+      await expect.poll(() => hasTransform(action)).toBe(true);
       await action.evaluate((button, name) => button.setAttribute(name, "true"), attribute);
-      await expect(action).toHaveCSS("transform", "none");
-      await expect(action.locator("svg")).toHaveCSS("transform", "none");
+      await expect.poll(() => hasTransform(action)).toBe(false);
+      await expect.poll(() => hasTransform(action.locator("svg"))).toBe(false);
     } finally {
       await page.mouse.move(0, 0);
       await page.mouse.up();

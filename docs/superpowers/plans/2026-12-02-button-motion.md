@@ -18,7 +18,7 @@ Controls respond according to action: primary action compresses and advances its
 - [x] Button motion: inventory real controls, add button-motion.css and semantic attributes to shared primitives. Preserve button actions and accessible names.
 - [x] Finish public-page hierarchy only where rendered review identifies a defect; avoid unrelated redesign. Retained the current tracker after rendered review.
 - [x] Verify: 243 unit tests, lint, typecheck/build, docs links and whitespace; 40 public/fixture viewport checks at 320/390/768/1440; six browser regressions and 24 final public production-build checks; auth redirects and production-hidden fixtures.
-- [ ] Review complete diff, scan staged secrets, commit and push release branch, wait for CI, merge through existing GitHub/Vercel path, verify live deployment and record evidence in Obsidian.
+- [x] Review complete diff, scan staged secrets, commit and push release branch, wait for CI, merge through existing GitHub/Vercel path, verify live deployment and record evidence in Obsidian. PR #2 merged on December 2, 2026 at 03:36:13 UTC as f79b8e4028d588e492f6c4f66a6cbdabd444c10b; Vercel deployment B12goyrP34UjP5B2ttWpiJJ5R1ve succeeded. All six live browser regressions and ten live route/health checks passed; release CSS verified.
 
 ## Review focus
 

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { RepairJourney } from "@/components/landing/repair-journey";
 import { RepairTree } from "@/components/landing/repair-tree";
+import { TrackingQuestion } from "@/components/landing/tracking-question";
 import { SiteFooter, SiteHeader } from "@/components/patchwork/site-frame";
 import { SystemAlert } from "@/components/patchwork/system-alert";
 import { DeviceStageMount } from "@/components/three/device-stage-mount";
@@ -222,10 +223,10 @@ export function TrackingView({ code, hasQuery, ticket, recordsDown, error, isSta
                 <p>Common questions about your tracking code and repair.</p>
               </div>
               <div className="question-list">
-                <details><summary>Where do I find my code?</summary><p>Look for the ten-character tracking code on your intake receipt, next to your PW- ticket number. Enter the tracking code in the box above.</p></details>
-                <details><summary>What if I’ve lost my receipt?</summary><p>Contact the shop that took in your device. The team can help you find your repair record.</p></details>
-                <details><summary>What does “waiting on parts” mean?</summary><p>The team has identified what your device needs and is waiting for the replacement part. Check back here for the next update.</p></details>
-                <details><summary>Do I need to make an account?</summary><p>No. Your code gives you access to the status and customer updates for your repair. Staff notes and payment details stay private.</p></details>
+                <TrackingQuestion question="Where do I find my code?">Look for the ten-character tracking code on your intake receipt, next to your PW- ticket number. Enter the tracking code in the box above.</TrackingQuestion>
+                <TrackingQuestion question="What if I’ve lost my receipt?">Contact the shop that took in your device. The team can help you find your repair record.</TrackingQuestion>
+                <TrackingQuestion question="What does “waiting on parts” mean?">The team has identified what your device needs and is waiting for the replacement part. Check back here for the next update.</TrackingQuestion>
+                <TrackingQuestion question="Do I need to make an account?">No. Your code gives you access to the status and customer updates for your repair. Staff notes and payment details stay private.</TrackingQuestion>
               </div>
             </section>
           </>

@@ -53,17 +53,21 @@ test("tracking question press feedback is visible and keyboard focus stays nativ
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/track");
   const summary = page.locator(".question-list summary").first();
-  await summary.hover();
-  await page.mouse.down();
-  try {
-    await expect.poll(() => summary.evaluate(element => {
-      const transform = getComputedStyle(element).transform;
-      return transform !== "none" && !new DOMMatrixReadOnly(transform).isIdentity;
-    })).toBe(true);
-  } finally {
-    await page.mouse.move(0, 0);
-    await page.mouse.up();
-  }
+  // Hydration can restore scroll after hover. Retry the whole physical gesture,
+  // so a press above the question cannot masquerade as missing motion.
+  await expect(async () => {
+    await summary.hover();
+    await page.mouse.down();
+    try {
+      await expect.poll(() => summary.evaluate(element => {
+        const transform = getComputedStyle(element).transform;
+        return transform !== "none" && !new DOMMatrixReadOnly(transform).isIdentity;
+      }), { timeout: 1500 }).toBe(true);
+    } finally {
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+  }).toPass({ timeout: 15000 });
   await summary.focus();
   const question = page.locator(".question-list details").first();
   await summary.press("Enter");
